@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bayville Szavazás</title>
+<meta name="claude:search" content="Bayville Szavazás: szavazóoldal két lehetőséggel, Tata part vagy Duna part. A látogatók beírják a nevüket, szavaznak, és mindenki látja, ki mire voksolt.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;800&display=swap">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(#171447,#5b2a78 45%,#e4657a 75%,#ffb45e) fixed;color:#fff;font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:hidden}
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.sun{position:absolute;width:180px;height:180px;border-radius:50%;left:calc(50% - 90px);bottom:18vh;background:#ffe08a;box-shadow:0 0 90px 40px #ffb45e;animation:sun 7s ease-in-out infinite alternate}
+.wave{position:absolute;left:0;bottom:0;width:200%;height:24vh;animation:flow 14s linear infinite}
+.w2{height:18vh;animation-duration:9s;animation-direction:reverse}
+.w3{height:11vh;animation-duration:6s}
+.fly{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#fff3a8;box-shadow:0 0 12px 4px #ffe45e;animation:fly linear infinite}
+main{position:relative;max-width:680px;margin:auto;padding:32px 16px 25vh;text-align:center}
+h1{font:400 clamp(2.6rem,11vw,5rem)/1.05 Lobster,cursive;margin:0 0 24px;text-shadow:0 5px 0 #7a2b63,0 0 30px #ff9ad0;animation:bob 3s ease-in-out infinite}
+input{width:min(100%,340px);padding:14px 20px;font:inherit;text-align:center;border:2px solid #ffffff88;border-radius:99px;background:#0005;color:#fff;backdrop-filter:blur(8px)}
+input::placeholder{color:#fffc}
+input:focus{outline:3px solid #ffd34d}
+#msg{min-height:3em;font-weight:700;text-shadow:0 1px 4px #000}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+section{border-radius:24px;background:#10103a88;border:1px solid #fff4;backdrop-filter:blur(10px);padding:10px;min-width:0;animation:in .8s cubic-bezier(.2,1.4,.4,1) both}
+section+section{animation-delay:.15s}
+button{position:relative;overflow:hidden;width:100%;padding:24px 6px;border:0;border-radius:18px;font:400 clamp(1.4rem,6vw,2.1rem) Lobster,cursive;color:#fff;background:linear-gradient(135deg,#58d68d,#137a52);box-shadow:0 8px 0 #0b4a32,0 12px 30px #0006;cursor:pointer;transition:transform .15s,box-shadow .15s}
+button span{display:block;font-size:2.6rem}
+#b-duna{background:linear-gradient(135deg,#5bc8ff,#2456c9);box-shadow:0 8px 0 #163579,0 12px 30px #0006}
+button::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:#fff6;transform:skewX(-20deg);animation:shine 3.5s infinite}
+button:hover:enabled{transform:translateY(-4px) scale(1.03)}
+button:active:enabled{transform:translateY(5px)}
+button[aria-pressed="true"]{outline:4px solid #ffd34d;outline-offset:3px}
+button:focus-visible{outline:4px solid #fff}
+button:disabled{opacity:.6}
+.n{font-size:3rem;font-weight:800;margin:14px 0 0}
+.track{height:10px;background:#fff3;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:#ffd34d;transition:width 1s cubic-bezier(.2,1,.3,1)}
+ul{list-style:none;margin:12px 0 4px;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;overflow-wrap:anywhere}
+li{background:#fff2;border-radius:99px;padding:3px 12px;animation:in .5s both}
+.c{position:fixed;top:-12px;width:10px;height:14px;pointer-events:none;animation:fall 2.4s ease-in forwards}
+@keyframes flow{to{transform:translateX(-50%)}}
+@keyframes sun{to{transform:translateY(-30px) scale(1.08)}}
+@keyframes fly{50%{transform:translate(40px,-50vh)}to{transform:translate(-20px,-105vh);opacity:0}}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+@keyframes in{from{opacity:0;transform:translateY(40px) scale(.8)}}
+@keyframes shine{60%,100%{left:140%}}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="sun"></div><svg class="wave " viewBox="0 0 1200 100" preserveAspectRatio="none"><path fill="#4d6fd0aa" d="M0 40Q150 0 300 40T600 40T900 40T1200 40V100H0Z"/></svg><svg class="wave w2" viewBox="0 0 1200 100" preserveAspectRatio="none"><path fill="#2a4aa8cc" d="M0 40Q150 0 300 40T600 40T900 40T1200 40V100H0Z"/></svg><svg class="wave w3" viewBox="0 0 1200 100" preserveAspectRatio="none"><path fill="#172c70" d="M0 40Q150 0 300 40T600 40T900 40T1200 40V100H0Z"/></svg></div>
+<main>
+<h1>Bayville Szavazás</h1>
+<input id="name" aria-label="A neved" placeholder="✏️ Írd be a neved" maxlength="30" autocomplete="nickname">
+<p id="msg" role="status">Betöltés…</p>
+<div class="sides">
+<section><button id="b-tata" disabled><span>🌲</span>Tata part</button><p class="n" id="n-tata">0</p><div class="track"><div class="fill" id="f-tata"></div></div><ul id="l-tata"></ul></section>
+<section><button id="b-duna" disabled><span>🌊</span>Duna part</button><p class="n" id="n-duna">0</p><div class="track"><div class="fill" id="f-duna"></div></div><ul id="l-duna"></ul></section>
+</div>
+</main>
+<script>
+for(let i=0;i<22;i++){const f=document.createElement('i');f.className='fly';f.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;document.querySelector('.bg').append(f)}
+function party(){for(let i=0;i<90;i++){const c=document.createElement('i');c.className='c';c.style.cssText=`left:${Math.random()*100}%;background:hsl(${Math.random()*360} 90% 62%);animation-delay:${Math.random()*.5}s;--x:${Math.random()*200-100}px`;document.body.append(c);setTimeout(()=>c.remove(),3200)}}
+(async()=>{
+const $=id=>document.getElementById(id),say=t=>$('msg').textContent=t,sides=['tata','duna'];
+const db=window.claude?await claude.use('db'):null,user=window.claude?await claude.use('user'):null;
+const me=user?await user.id():null;
+if(!db||!me){say('A szavazáshoz jelentkezz be a claude.ai oldalon, és a közzétett linket nyisd meg.');return}
+db.collection('votes').onSnapshot(s=>{
+  const count={tata:0,duna:0};
+  sides.forEach(k=>{$('l-'+k).textContent='';$('b-'+k).setAttribute('aria-pressed','false')});
+  s.docs.forEach(d=>{
+    const v=d.data();if(!sides.includes(v.choice))return;
+    count[v.choice]++;
+    const li=document.createElement('li');li.textContent=String(v.name||'Névtelen');$('l-'+v.choice).append(li);
+    if(d.id===me){$('b-'+v.choice).setAttribute('aria-pressed','true');if(!$('name').value)$('name').value=v.name||''}
+  });
+  sides.forEach(k=>{$('n-'+k).textContent=count[k];$('b-'+k).disabled=false;const t=count.tata+count.duna;$('f-'+k).style.width=(t?count[k]/t*100:0)+'%'});
+  if($('msg').textContent==='Betöltés…')say('Írd be a neved, majd válassz partot.');
+},()=>say('Nem sikerült betölteni a szavazatokat. Töltsd újra az oldalt.'));
+sides.forEach(k=>$('b-'+k).onclick=async()=>{
+  const name=$('name').value.trim();
+  if(!name){say('Előbb írd be a neved.');$('name').focus();return}
+  try{await db.doc('votes/'+me).set({name,choice:k});party();say('Szavazatod elmentve. Bármikor átteheted a másik partra.')}
+  catch(e){say('Nem sikerült menteni. Lehet, hogy nincs szavazási jogod ehhez az oldalhoz.')}
+});
+})();
+</script>
+</body>
+</html>
